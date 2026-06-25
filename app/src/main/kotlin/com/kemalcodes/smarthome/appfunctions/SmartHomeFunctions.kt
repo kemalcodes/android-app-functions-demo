@@ -43,6 +43,7 @@ class SmartHomeFunctions(
      * @param label Optional human-readable name displayed next to the timer in the UI.
      *   Defaults to "Timer" if omitted.
      * @return A [TimerResult] describing the created timer, including its generated ID.
+     * @throws AppFunctionInvalidArgumentException if durationSeconds is not greater than zero.
      */
     @AppFunction(isDescribedByKDoc = true)
     suspend fun startTimer(
