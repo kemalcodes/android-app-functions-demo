@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Smart Home App Functions</string>
+    <string name="app_function_app_description">Smart-home demo app exposing timer and device-control functions via Android App Functions.</string>
+    <string name="app_function_app_display_description">Smart Home — App Functions Demo</string>
+</resources>

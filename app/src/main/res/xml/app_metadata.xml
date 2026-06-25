@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    App-level metadata read by the AI agent (Gemini) when deciding how to use this app's
+    functions in a multi-step workflow.
+
+    Operational notes for the agent:
+    - Call startTimer to create a countdown; use the returned timerId if the user later asks
+      to cancel it.
+    - Known deviceId values: "light-living-room", "light-bedroom", "thermostat", "fan".
+    - toggleDevice is idempotent: calling it again with the same 'on' value is safe.
+-->
+<AppFunctionAppMetadata xmlns:appfn="http://schemas.android.com/apk/res-auto"
+    appfn:description="Smart-home demo app. Provides timers (start/cancel) and device control (on/off).
+Workflow notes:
+  - startTimer returns a timerId; pass it to cancelTimer to stop the timer.
+  - Known devices: light-living-room, light-bedroom, thermostat, fan.
+  - toggleDevice is idempotent."
+    appfn:displayDescription="@string/app_function_app_display_description" />
