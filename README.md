@@ -17,7 +17,7 @@ Companion article: **<BLOG_URL>**
 | Requirement | Value |
 |---|---|
 | Minimum Android OS | Android 16 (API 36) |
-| Emulator image for ADB testing | API **36.1+** (AOSP or Google APIs) |
+| Emulator image for ADB testing | API **36.1+** (AOSP or Google APIs); verified on API 37 / Android 17 |
 | `compileSdk` / `targetSdk` | 37 |
 | Library status | **Alpha** — `androidx.appfunctions:*:1.0.0-alpha09` — breaking changes expected |
 | Gemini integration | **Private preview / EAP** — not available to arbitrary apps as of mid-2026 |
@@ -71,33 +71,37 @@ adb shell cmd app_function list-app-functions \
 ### Start a 10-minute timer
 
 ```bash
-adb shell cmd app_function execute-app-function \
-    --package com.kemalcodes.smarthome \
-    --function "com.kemalcodes.smarthome.appfunctions.SmartHomeFunctions#startTimer" \
-    --parameters '{"durationSeconds":[600],"label":["Pasta timer"]}'
+adb shell "cmd app_function execute-app-function \
+  --package com.kemalcodes.smarthome \
+  --function 'com.kemalcodes.smarthome.appfunctions.SmartHomeFunctions#startTimer' \
+  --parameters '{\"durationSeconds\":600,\"label\":\"Pasta timer\"}'"
 ```
 
-Parameters use AppSearch-style encoding: each value is wrapped in a JSON array.
 Note the returned `timerId` — you will need it for `cancelTimer`.
 
 ### Cancel a timer
 
 ```bash
-adb shell cmd app_function execute-app-function \
-    --package com.kemalcodes.smarthome \
-    --function "com.kemalcodes.smarthome.appfunctions.SmartHomeFunctions#cancelTimer" \
-    --parameters '{"timerId":["<paste-timerId-here>"]}'
+adb shell "cmd app_function execute-app-function \
+  --package com.kemalcodes.smarthome \
+  --function 'com.kemalcodes.smarthome.appfunctions.SmartHomeFunctions#cancelTimer' \
+  --parameters '{\"timerId\":\"<paste-timerId-here>\"}'"
 ```
 
 ### Toggle a device
 
 ```bash
 # Turn the living-room light on
-adb shell cmd app_function execute-app-function \
-    --package com.kemalcodes.smarthome \
-    --function "com.kemalcodes.smarthome.appfunctions.SmartHomeFunctions#toggleDevice" \
-    --parameters '{"deviceId":["light-living-room"],"on":[true]}'
+adb shell "cmd app_function execute-app-function \
+  --package com.kemalcodes.smarthome \
+  --function 'com.kemalcodes.smarthome.appfunctions.SmartHomeFunctions#toggleDevice' \
+  --parameters '{\"deviceId\":\"light-living-room\",\"on\":true}'"
 ```
+
+> **Parameter encoding:** Use plain JSON values (not array-wrapped). Wrap the whole command in
+> double quotes so the shell passes the JSON intact to `cmd`; use single quotes around the
+> function id and the parameters JSON; backslash-escape inner double-quotes. Verified working on
+> API 37 / Android 17.
 
 Known device IDs: `light-living-room`, `light-bedroom`, `thermostat`, `fan`.
 
@@ -127,7 +131,7 @@ cd appfunctions/agent
 End-to-end Gemini invocation ("Hey Gemini, set a 10-minute pasta timer") is **EAP-only** as of
 mid-2026 and limited to Pixel 10 / Galaxy S26 series hardware with specific OTA builds.
 
-Register at: https://forms.gle/GN5ybjQFhzHRCguM7
+See the official App Functions documentation for early-access / EAP details: https://developer.android.com/ai/appfunctions
 
 ---
 

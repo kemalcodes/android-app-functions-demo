@@ -41,7 +41,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
-import java.util.concurrent.Executors
 import kotlin.coroutines.resume
 
 // -------------------------------------------------------------------------------------------------
@@ -78,14 +77,13 @@ private suspend fun Context.selfInvokeAppFunction(
         .setParameters(parameters)
         .build()
 
-    val executor = Executors.newSingleThreadExecutor()
-
     return suspendCancellableCoroutine { cont ->
         val signal = CancellationSignal()
         cont.invokeOnCancellation { signal.cancel() }
+        // Use the Context's shared main executor — no per-call thread to leak.
         manager.executeAppFunction(
             request,
-            executor,
+            mainExecutor,
             signal,
             object : OutcomeReceiver<ExecuteAppFunctionResponse, AppFunctionException> {
                 override fun onResult(result: ExecuteAppFunctionResponse) {

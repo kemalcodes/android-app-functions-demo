@@ -27,3 +27,6 @@ google-services.json
 
 # Kotlin / Java build outputs
 out/
+
+# Gradle daemon JVM auto-config
+gradle/gradle-daemon-jvm.properties
